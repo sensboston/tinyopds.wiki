@@ -1,1 +1,15 @@
-﻿ 
+﻿## [Interface Guide](Interface_en)
+Complete guide to the TinyOPDS graphical interface - all tabs and settings
+
+## [Installation & Setup](Setup_en)  
+System requirements, installation instructions, and service configuration
+
+## [Web Interface](WebUI_en)
+Using the web interface and built-in Universal Reader
+
+---
+
+### Quick Links
+* [GitHub Repository](https://github.com/sensboston/tinyopds)
+* [Download Latest Release](https://github.com/sensboston/tinyopds/releases)
+* [Report an Issue](https://github.com/sensboston/tinyopds/issues)
