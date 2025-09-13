@@ -1,4 +1,4 @@
-﻿ # TinyOPDS Documentation
+﻿ # TinyOPDS Wiki
 
 [English Documentation](Home_en)
 Complete documentation for TinyOPDS server
