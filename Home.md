@@ -1,13 +1,13 @@
 ﻿ # TinyOPDS Wiki
 
-[English Documentation](Home_en)
-Complete documentation for TinyOPDS server
+## [English documentation](Home_en)
 
-[Документация на русском](Home_ru)  
-Полная документация по серверу TinyOPDS
 
-[Документація українською](Home_uk)
-Повна документація по серверу TinyOPDS
+## [Документація українською](Home_uk)
+
+
+## [Документация на русском](Home_ru)
+
 
 ---
 
