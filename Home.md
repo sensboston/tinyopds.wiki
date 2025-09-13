@@ -1,8 +1,6 @@
 ﻿ # TinyOPDS Documentation
 
-## Select Language / Выберите язык / Виберіть мову
-
-### 🇬🇧 [English Documentation](Home_en)
+### EN [English Documentation](Home_en)
 Complete documentation for TinyOPDS server
 
 ### 🇷🇺 [Документация на русском](Home_ru)  
