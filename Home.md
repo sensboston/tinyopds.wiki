@@ -1,12 +1,12 @@
 ﻿ # TinyOPDS Documentation
 
-### EN [English Documentation](Home_en)
+[English Documentation](Home_en)
 Complete documentation for TinyOPDS server
 
-### 🇷🇺 [Документация на русском](Home_ru)  
+[Документация на русском](Home_ru)  
 Полная документация по серверу TinyOPDS
 
-### 🇺🇦 [Документація українською](Home_uk)
+[Документація українською](Home_uk)
 Повна документація по серверу TinyOPDS
 
 ---
