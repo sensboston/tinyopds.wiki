@@ -6,13 +6,13 @@ The TinyOPDS web interface is implemented through automatic conversion of standa
 
 ## Home Page
 
-![](https://github.com/sensboston/tinyopds/blob/master/wiki/webui_home.png?raw=true)
+![](https://github.com/sensboston/tinyopds/blob/master/wiki/ss10.png?raw=true)
 
 The web interface works on any device - from desktop to smartphone. The responsive design automatically adapts to screen size.
 
 ## Book Page
 
-![](https://github.com/sensboston/tinyopds/blob/master/wiki/webui_author.png?raw=true)
+![](https://github.com/sensboston/tinyopds/blob/master/wiki/ss18.png?raw=true)
 
 Each book can be opened for reading directly in the browser or downloaded in its original format.
 
@@ -20,9 +20,9 @@ Each book can be opened for reading directly in the browser or downloaded in its
 
 ### Reading FB2
 
-![](https://github.com/sensboston/tinyopds/blob/master/wiki/webui_reader_fb2_1.png?raw=true)
+![](https://github.com/sensboston/tinyopds/blob/master/wiki/ss13.png?raw=true)
 
-![](https://github.com/sensboston/tinyopds/blob/master/wiki/webui_reader_fb2_2.png?raw=true)
+![](https://github.com/sensboston/tinyopds/blob/master/wiki/ss14.png?raw=true)
 
 The built-in Universal Reader fully supports FB2 format:
 - All text styles and formatting
@@ -32,21 +32,21 @@ The built-in Universal Reader fully supports FB2 format:
 
 ### Reading ePub
 
-![](https://github.com/sensboston/tinyopds/blob/master/wiki/webui_reader_epub.png?raw=true)
+![](https://github.com/sensboston/tinyopds/blob/master/wiki/ss16.png?raw=true)
 
 Similar support for ePub format with preservation of all book formatting.
 
 ### Navigation
 
-![](https://github.com/sensboston/tinyopds/blob/master/wiki/webui_reader_toc.png?raw=true)
+![](https://github.com/sensboston/tinyopds/blob/master/wiki/ss11.png?raw=true)
 
 Convenient table of contents navigation - all chapters are accessible with one click.
 
 ## Unique Feature - Automatic Translation
 
-![](https://github.com/sensboston/tinyopds/blob/master/wiki/webui_translate.png?raw=true)
+![](https://github.com/sensboston/tinyopds/blob/master/wiki/ss17.png?raw=true)
 
-![](https://github.com/sensboston/tinyopds/blob/master/wiki/webui_translated.png?raw=true)
+![](https://github.com/sensboston/tinyopds/blob/master/wiki/ss15.png?raw=true)
 
 **Important advantage:** Since reading happens in a regular browser, the built-in automatic text translation feature is available! This is especially useful for reading books in foreign languages - a feature that specialized mobile reading apps don't have.
 
@@ -54,15 +54,15 @@ Chrome, Edge, Firefox and other modern browsers can translate book text "on the 
 
 ## Mobile Version
 
-![](https://github.com/sensboston/tinyopds/blob/master/wiki/webui_mobile_home.png?raw=true)
+![](https://github.com/sensboston/tinyopds/blob/master/wiki/ss9.png?raw=true)
 
-![](https://github.com/sensboston/tinyopds/blob/master/wiki/webui_mobile_book.png?raw=true)
+![](https://github.com/sensboston/tinyopds/blob/master/wiki/ss12.png?raw=true)
 
 The web interface works perfectly on mobile devices. The interface automatically adapts to screen size, ensuring comfortable reading on smartphones and tablets.
 
 ## Search
 
-![](https://github.com/sensboston/tinyopds/blob/master/wiki/webui_search.png?raw=true)
+![](https://github.com/sensboston/tinyopds/blob/master/wiki/ss7.png?raw=true)
 
 Quick library search works for both authors and book titles. Results are displayed instantly.
 
