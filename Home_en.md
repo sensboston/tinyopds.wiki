@@ -4,6 +4,9 @@ Complete guide to the TinyOPDS graphical interface - all tabs and settings
 ## [Installation & Setup](Setup_en)  
 System requirements, installation instructions, and service configuration
 
+## [TinyOPDS.config](Config_en)
+Configuration file detailed description
+
 ## [Web Interface](WebUI_en)
 Using the web interface and built-in Universal Reader
 
