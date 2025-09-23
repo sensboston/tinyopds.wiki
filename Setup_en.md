@@ -1,4 +1,4 @@
-﻿# TinyOPDS Installation and Setup
+# TinyOPDS Installation and Setup
 
 ## System Requirements
 
@@ -19,6 +19,16 @@
   - SSD drive for fast scanning
 
 > **Note:** Database size is approximately 3-4 MB per 1000 books. For a library of 500,000 books, the database will take about 1.7 GB.
+
+## Platform Support
+
+| Platform | GUI Version | CLI Version | Wine Support |
+|----------|-------------|-------------|--------------|
+| Windows  | ✅ Full support | ✅ Full support | N/A |
+| Linux    | ✅ Full support (via Mono) | ✅ Full support | ✅ Full support |
+| macOS    | ❌ Not supported* | ✅ Full support | ✅ Full support |
+
+> **macOS Note:** The GUI version cannot run natively on macOS due to WinForms incompatibility with 64-bit Mono. Use either the CLI version or Wine for GUI functionality.
 
 ## GUI Version Installation
 
@@ -70,31 +80,112 @@ mono TinyOPDS.exe
 
 ### macOS
 
-#### Installing Mono
+> **Important:** The GUI version does not work natively on macOS due to WinForms incompatibility with 64-bit Mono. You have three options:
+> 1. Use the CLI version (recommended)
+> 2. Use Wine to run the GUI version
+> 3. Configure settings on Windows/Linux and copy the config file
 
-**Via Homebrew (recommended):**
+#### Option 1: CLI Version (Recommended)
+
+**Installing Dependencies:**
+
 ```bash
 # Install Homebrew if not present
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 # Install Mono
 brew install mono
+
+# IMPORTANT: Install fresh SQLite to avoid crashes
+brew install sqlite
 ```
 
-**Via official installer:**
-1. Download Mono from [official website](https://www.mono-project.com/download/stable/#download-mac)
-2. Run the .pkg installer
-3. Follow the instructions
-
-#### Running TinyOPDS
-
+**Running CLI Version:**
 ```bash
 # Navigate to program folder
 cd /path/to/tinyopds
 
-# Run via Mono
-mono TinyOPDS.exe
+# Scan library
+mono TinyOPDSCLI.exe scan
+
+# Start server
+mono TinyOPDSCLI.exe start
 ```
+
+> **SQLite Note:** macOS system SQLite has compatibility issues with Mono.Data.Sqlite. Installing SQLite via Homebrew resolves crashes during scanning.
+
+#### Option 2: Wine (For GUI)
+
+```bash
+# Install Wine via Homebrew
+brew install --cask wine-stable
+
+# Run GUI version
+wine TinyOPDS.exe
+
+# Create an app shortcut (optional)
+echo '#!/bin/bash
+cd "$(dirname "$0")"
+wine TinyOPDS.exe 2>/dev/null &' > TinyOPDS.app/Contents/MacOS/TinyOPDS
+chmod +x TinyOPDS.app/Contents/MacOS/TinyOPDS
+```
+
+## Running with Wine (Alternative Method)
+
+Wine allows running the Windows version on Linux and macOS with full GUI functionality.
+
+### Installing Wine
+
+**Linux:**
+```bash
+# Ubuntu/Debian
+sudo apt install wine wine32
+
+# Fedora
+sudo dnf install wine
+
+# Arch
+sudo pacman -S wine
+```
+
+**macOS:**
+```bash
+brew install --cask wine-stable
+```
+
+### Running TinyOPDS with Wine
+
+```bash
+# Basic run
+wine TinyOPDS.exe
+
+# Run without console output
+wine TinyOPDS.exe 2>/dev/null
+
+# Run in background
+nohup wine TinyOPDS.exe > /dev/null 2>&1 &
+```
+
+### Creating Desktop Shortcuts
+
+**Linux (.desktop file):**
+```ini
+[Desktop Entry]
+Name=TinyOPDS
+Comment=OPDS Book Server
+Exec=wine /path/to/TinyOPDS.exe
+Icon=/path/to/icon.png
+Terminal=false
+Type=Application
+Categories=Network;
+```
+
+**macOS (Automator App):**
+1. Open Automator
+2. Create new Application
+3. Add "Run Shell Script" action
+4. Enter: `cd /path/to/tinyopds && wine TinyOPDS.exe 2>/dev/null`
+5. Save as TinyOPDS.app
 
 ## Installing Console Version as a Service
 
@@ -179,6 +270,9 @@ Script `/etc/init.d/tinyopds` is created with standard init.d command support (t
 Uses launchd for service management:
 
 ```bash
+# IMPORTANT: Install SQLite first
+brew install sqlite
+
 # Installation (requires sudo for system service)
 sudo mono TinyOPDSCLI.exe install
 
@@ -209,22 +303,23 @@ When installing without root, `~/Library/LaunchAgents/com.senssoft.tinyopds.plis
 - Automatic restart on failure
 - 5 second delay between restarts
 - Apple Silicon (M1/M2) and Intel support
+- Requires Homebrew SQLite for stability
 
 ## Initial Setup
 
 ### 1. Library Setup
 
-1. Start TinyOPDS
-2. Go to "Scanner" tab
+1. Start TinyOPDS (GUI or CLI)
+2. For GUI: Go to "Scanner" tab
 3. Specify path to books folder
-4. Click "Start scanning"
+4. Click "Start scanning" or use `mono TinyOPDSCLI.exe scan`
 
 ### 2. Server Setup
 
-1. Go to "Server" tab
+1. For GUI: Go to "Server" tab
 2. If your computer has multiple network cards, select the appropriate network interface
 3. Set port (default 8080)
-4. Click "Start server"
+4. Click "Start server" or use `mono TinyOPDSCLI.exe start`
 
 > **Note:** By default, the server listens on all network interfaces. Selecting a specific interface is only needed when multiple network cards are present.
 
@@ -260,6 +355,27 @@ Open a browser and navigate to:
 The database is compatible between versions and requires no conversion.
 
 ## Troubleshooting
+
+### macOS Native GUI Not Working
+
+The GUI version cannot run natively on macOS due to Mono's WinForms implementation being incompatible with 64-bit mode. You will see this error:
+```
+WARNING: The Carbon driver has not been ported to 64bits, and very few parts of Windows.Forms will work properly, or at all
+```
+
+**Solutions:**
+1. Use the CLI version (fully functional)
+2. Run GUI version with Wine
+3. Configure on Windows/Linux and copy the config file
+
+### macOS SQLite Crashes
+
+If you experience crashes during scanning on macOS, install Homebrew's SQLite:
+```bash
+brew install sqlite
+```
+
+This resolves compatibility issues between Mono.Data.Sqlite and macOS system SQLite.
 
 ### Service Won't Start
 
@@ -343,3 +459,9 @@ For internet access:
 1. Configure port forwarding on router
 2. Use dynamic DNS service
 3. Or set up reverse proxy (nginx/Apache)
+
+## Known Limitations
+
+- **macOS GUI:** Native GUI not supported due to Mono WinForms limitations. Use CLI or Wine.
+- **Large libraries:** Initial scan of 500,000+ books may take several hours depending on hardware.
+- **Memory usage:** Approximately 1 GB RAM per 200,000 books during scanning.
