@@ -4,6 +4,9 @@ Complete guide to the TinyOPDS graphical interface - all tabs and settings
 ## [Installation & Setup](Setup_en)  
 System requirements, installation instructions, and service configuration
 
+## [Docker (NAS)](Docker_en)
+Installing the Docker image on Synology, QNAP, CasaOS and other NAS (beta)
+
 ## [TinyOPDS.config](Config_en)
 Configuration file detailed description
 

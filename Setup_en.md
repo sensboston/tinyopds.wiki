@@ -27,6 +27,9 @@
 | Windows  | ✅ Full support | ✅ Full support | N/A |
 | Linux    | ✅ Full support (via Mono) | ✅ Full support | ✅ Full support |
 | macOS    | ❌ Not supported* | ✅ Full support | ✅ Full support |
+| Docker (NAS) | N/A | ✅ Docker image, amd64 and arm64 (beta) | N/A |
+
+> **NAS and Docker:** see [TinyOPDS in Docker (NAS)](Docker_en).
 
 > **macOS Note:** The GUI version cannot run natively on macOS due to WinForms incompatibility with 64-bit Mono. Use either the CLI version or Wine for GUI functionality.
 
