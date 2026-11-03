@@ -173,6 +173,10 @@ Any setting of [TinyOPDS.config](Config_en) can be given as an environment varia
 
 `/data/TinyOPDS.config` can also be edited directly, but only while the container is stopped; environment variables take precedence over the file.
 
+## Book uploads
+
+To add books from the web interface (see [Book uploads](Uploads_en)), add `TINYOPDS_ENABLEUPLOADS=true` (and `TINYOPDS_MAXUPLOADSIZEMB` for a size limit other than 20 MB) to `environment` and remove `:ro` from the library folder: uploaded books are saved to its `Uploads` subfolder, so the `PUID` user needs write access to the library.
+
 ## Updates
 
 Download the new image and recreate the container:

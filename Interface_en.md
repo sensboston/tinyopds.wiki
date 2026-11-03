@@ -159,6 +159,8 @@ General program settings and logging.
 - Once a week
 - Once a month
 
+**Install updates automatically** - a found update is downloaded, checked and installed, and the program restarts (after the scan if one is running). Without it the update is reported by a tray notification, repeated daily until the new version is installed.
+
 **Save log to file** - enables logging events to file for diagnostics.
 
 **Log verbosity level:**

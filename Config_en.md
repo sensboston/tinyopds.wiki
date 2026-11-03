@@ -299,7 +299,34 @@ Enabled: new by date, authors index, genres. Disabled: new by title.
 - **Format:** `MM/dd/yyyy HH:mm:ss`
 - **Description:** Date of last update check
 - **Example:** `09/22/2025 23:55:38`
+- **Note:** Updates automatically, only after GitHub answered (a failed check is repeated a minute later)
+
+#### `InstallUpdates`
+- **Type:** Boolean
+- **Default:** `False`
+- **Description:** Install a found update automatically (Windows, program window only): the new `TinyOPDS.exe` is downloaded from the release, checked by its SHA-256 digest and version, replaces the running one, and the program restarts. If a scan is running, the update is installed when it is over. Settings and database are kept. If the program folder is not writable, or the check fails, the update is only reported
+- **Values:** `True` / `False`
+
+#### `LatestRelease`
+- **Type:** String
+- **Description:** Tag and exe digest of the latest release seen by the update check, e.g. `v3.20 sha256:...`. While a found newer version is not installed, it is checked (and reported) once a day; a release whose exe was rebuilt (new digest, same version) is reported too
 - **Note:** Updates automatically
+
+### Book uploads
+
+See [Book uploads](Uploads_en).
+
+#### `EnableUploads`
+- **Type:** Boolean
+- **Default:** `False`
+- **Description:** Allow uploading books from the web interface (FB2, EPUB, ZIP with one book) to the `Uploads` subfolder of the library
+- **Values:** `True` / `False`
+- **Note:** No separate password: protect the server with `UseHTTPAuth` if it is reachable from the internet
+
+#### `MaxUploadSizeMB`
+- **Type:** Integer
+- **Default:** `20`
+- **Description:** Maximum size of an uploaded file, MB
 
 ## Example Configurations
 

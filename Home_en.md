@@ -13,6 +13,9 @@ Configuration file detailed description
 ## [Web Interface](WebUI_en)
 Using the web interface and built-in Universal Reader
 
+## [Book uploads](Uploads_en)
+Adding books to the library from the web interface
+
 ---
 
 ### Quick Links
