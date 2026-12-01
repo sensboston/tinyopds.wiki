@@ -177,6 +177,10 @@ Any setting of [TinyOPDS.config](Config_en) can be given as an environment varia
 
 To add books from the web interface (see [Book uploads](Uploads_en)), add `TINYOPDS_ENABLEUPLOADS=true` (and `TINYOPDS_MAXUPLOADSIZEMB` for a size limit other than 20 MB) to `environment` and remove `:ro` from the library folder: uploaded books are saved to its `Uploads` subfolder, so the `PUID` user needs write access to the library.
 
+## File names of downloaded books
+
+By default a downloaded book is named after its author and title in Latin letters, e.g. `Tolkien_J.R.R._The_Hobbit.epub`. To keep the names of the files in the library (e.g. `The Hobbit - J.R.R. Tolkien.epub`, useful for KOReader progress sync by file name), add `TINYOPDS_ORIGINALFILENAMES=true` to `environment`. Books inside archives keep the author and title name. Details: [`OriginalFileNames`](Config_en#originalfilenames).
+
 ## Updates
 
 Download the new image and recreate the container:

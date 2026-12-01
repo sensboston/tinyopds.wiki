@@ -312,6 +312,15 @@ Enabled: new by date, authors index, genres. Disabled: new by title.
 - **Description:** Tag and exe digest of the latest release seen by the update check, e.g. `v3.20 sha256:...`. While a found newer version is not installed, it is checked (and reported) once a day; a release whose exe was rebuilt (new digest, same version) is reported too
 - **Note:** Updates automatically
 
+### Downloads
+
+#### `OriginalFileNames`
+- **Type:** Boolean
+- **Default:** `False`
+- **Description:** Name downloaded books as their files in the library, e.g. `The Hobbit - J.R.R. Tolkien.epub`, instead of the name made of author and title (`Tolkien_J.R.R._The_Hobbit.epub`). The extension changes with the format (`.epub` for an FB2 book downloaded as EPUB). Books inside archives (`fb2-100001-100500.zip`) keep the author and title name: their file names are just numbers
+- **Values:** `True` / `False`
+- **Note:** Useful when the reader matches books by file name, e.g. KOReader progress sync with filename matching. A name with non-Latin letters is sent along with the transliterated one: readers that don't support such names (older FBReader) get the transliterated one
+
 ### Book uploads
 
 See [Book uploads](Uploads_en).

@@ -177,6 +177,10 @@ sudo docker run --rm sensboston/tinyopds encred user1 password1 user2 password2
 
 Чтобы добавлять книги из веб-интерфейса (см. [Загрузка книг](Uploads_ru)), добавьте в `environment` строку `TINYOPDS_ENABLEUPLOADS=true` (и `TINYOPDS_MAXUPLOADSIZEMB`, если нужен предел размера, отличный от 20 МБ) и уберите `:ro` у папки библиотеки: загруженные книги сохраняются в её подпапку `Uploads`, поэтому пользователю из `PUID` нужны права на запись в библиотеку.
 
+## Имена файлов скачанных книг
+
+По умолчанию скачанная книга называется по автору и названию латиницей, например `Pushkin_Aleksandr_Sergeevich_Kapitanskaya_dochka.epub`. Чтобы сохранять имена файлов из библиотеки (например `Пушкин - Капитанская дочка.epub`; нужно, например, для синхронизации прогресса KOReader по имени файла), добавьте в `environment` строку `TINYOPDS_ORIGINALFILENAMES=true`. Книги внутри архивов называются по автору и названию. Подробнее: [`OriginalFileNames`](Config_ru#originalfilenames).
+
 ## Обновление
 
 Скачайте новый образ и пересоздайте контейнер:
